@@ -70,7 +70,7 @@ The phone path skips steps 1–3: the phone does its own dictation and sends tex
 
 - Claude Code CLI installed and working (`claude` on your PATH). Test with
   `claude -p "say hello"` in a terminal first.
-- Python 3.10+
+- Python 3.10 or 3.11 on Linux (openWakeWord depends on `tflite-runtime`, which has no wheels for 3.12+ on Linux). Python 3.10+ on macOS and Windows.
 - A working microphone and speakers.
 - macOS/Linux/Windows all work, but `pyttsx3` (text-to-speech) quality
   varies by OS — macOS's built-in voices sound best out of the box.
@@ -232,6 +232,7 @@ voice-agent-claude-code/
 | Recording cuts you off / never stops | Adjust `SILENCE_THRESHOLD` (see [Tuning](#tuning)) |
 | Wrong words transcribed | Use `--whisper-model small` or `medium` |
 | "I couldn't find the claude command" | Install Claude Code and check `claude -p "say hello"` works in the same terminal |
+| `No matching distribution found for tflite-runtime` | You're on Linux with Python 3.12+. Use Python 3.10 or 3.11 |
 | Bridge returns `401` | The `X-Auth-Token` header doesn't match `VOICE_AGENT_TOKEN` |
 | Phone can't reach the bridge | Both devices must be on the same Tailscale network. Use the `*.ts.net` name and port `8765` |
 
